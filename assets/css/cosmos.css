@@ -96,4 +96,5 @@ html.vid .cos-video { display: block; }
 html.vid #cos-canvas, html.vid .cos-cap, html.vid .cos-side, html.vid .cos-labels, html.vid .cos-ctrl, html.vid .cos-info, html.vid .cos-free-tip, html.vid .cos-fs { display: none !important; }
 html.vid .cos.cinema .cos-view::before, html.vid .cos.cinema .cos-view::after { display: none; }   /* as faixas de cinema já estão no vídeo */
 html.vid .cos .cos-end { bottom: calc(9vh + 70px); }
+html.vid .cos .cos-end p { display: none; }   /* no vídeo, o único texto é o "Obrigado!" da própria cena */
 html.live3d #cos-live { display: none; }

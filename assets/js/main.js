@@ -1,4 +1,5 @@
 /* IA na Prática · navegação, demos animadas e Gemini ao vivo */
+window.__mainOK = true;   // o index.html confere isto: sem o main.js, a página passa para o modo sem JavaScript
 (() => {
   'use strict';
 
@@ -216,7 +217,7 @@
   let cur = -1;
   slides.forEach(s => $$('[data-anim]', s).forEach((el, i) => el.style.setProperty('--i', i)));
 
-  const secOf = i => (i >= 25 ? 'fontes' : i >= 18 && i <= 22 ? 'video' : i >= 16 && i <= 17 ? 'auto' : i >= 12 && i <= 15 ? 'agentes' : i === 11 ? 'prompt' : i >= 6 && i <= 10 ? 'ferr' : i >= 2 && i <= 5 ? 'fund' : null);
+  const secOf = i => (i >= 31 ? 'fontes' : i >= 24 && i <= 28 ? 'video' : i >= 22 && i <= 23 ? 'auto' : i >= 18 && i <= 21 ? 'agentes' : i >= 11 && i <= 17 ? 'prompt' : i >= 6 && i <= 10 ? 'ferr' : i >= 2 && i <= 5 ? 'fund' : null);
 
   let titleJob = 0, bubTimer = 0;
   async function typeTitle(text) {
