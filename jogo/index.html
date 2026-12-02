@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Oficina Maluca</title>
+<!--
+  Oficina Maluca: jogo de exemplo da apresentação "IA na Prática" (SENAI Iracemápolis).
+  Feito com IA a partir do prompt do slide 1.11. Tudo em um arquivo só: HTML, CSS e JavaScript,
+  sem bibliotecas e sem imagens (tudo é desenhado no canvas).
+-->
+<style>
+  /* a tela inteira é o jogo */
+  html, body { margin: 0; height: 100%; background: #0d0f1a; overflow: hidden; touch-action: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="jogo"></canvas>
+<script>
+// ===================== PREPARAÇÃO =====================
+const tela = document.getElementById('jogo');
+const ctx = tela.getContext('2d');
+let L = 0, A = 0;                    // largura e altura da tela, em pixels
+function ajustarTamanho() {          // o jogo se ajusta a qualquer tamanho de tela
+  const dpr = window.devicePixelRatio || 1;
+  L = window.innerWidth; A = window.innerHeight;
+  tela.width = L * dpr; tela.height = A * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', ajustarTamanho);
+ajustarTamanho();
+
+// ===================== ESTADO DO JOGO =====================
+let estado = 'inicio';               // 'inicio', 'jogando' ou 'fim'
+let pontos = 0, vidas = 3, nivel = 1;
+let recorde = Number(localStorage.getItem('oficina-recorde') || 0);   // o recorde fica guardado no navegador
+const robo = { x: 0.5, largura: 70, velocidade: 0 };                  // x vai de 0 (esquerda) a 1 (direita)
+let pecas = [];                      // engrenagens e faíscas caindo
+let particulas = [];                 // brilhos quando pega uma engrenagem
+let tempoProximaPeca = 0;
+let tremor = 0;                      // a tela treme quando uma faísca acerta o robô
+
+// ===================== CONTROLES =====================
+const teclas = {};
+window.addEventListener('keydown', e => {
+  teclas[e.key.toLowerCase()] = true;
+  if ((e.key === 'Enter' || e.key === ' ') && estado !== 'jogando') comecar();
+});
+window.addEventListener('keyup', e => { teclas[e.key.toLowerCase()] = false; });
+// no celular: tocar no lado esquerdo ou direito da tela
+let toque = 0;                       // -1 = esquerda, 1 = direita, 0 = nada
+tela.addEventListener('pointerdown', e => {
+  if (estado !== 'jogando') { comecar(); return; }
+  toque = e.clientX < L / 2 ? -1 : 1;
+});
+window.addEventListener('pointerup', () => { toque = 0; });
+
+// ===================== REGRAS =====================
+function comecar() {
+  estado = 'jogando'; pontos = 0; vidas = 3; nivel = 1;
+  pecas = []; particulas = []; robo.x = 0.5; tempoProximaPeca = 0;
+}
+function velocidadeQueda() { return 150 + (nivel - 1) * 55; }   // a cada nível as peças caem mais rápido
+
+function criarPeca() {
+  const ehFaisca = Math.random() < 0.3 + nivel * 0.03;        // com o tempo aparecem mais faíscas
+  pecas.push({
+    tipo: ehFaisca ? 'faisca' : 'engrenagem',
+    x: 0.05 + Math.random() * 0.9,
+    y: -30,
+    giro: Math.random() * 6,
+    tamanho: ehFaisca ? 16 : 20
+  });
+}
+
+function atualizar(dt) {
+  if (estado !== 'jogando') return;
+  // --- movimento do robô ---
+  let direcao = 0;
+  if (teclas['arrowleft'] || teclas['a']) direcao = -1;
+  if (teclas['arrowright'] || teclas['d']) direcao = 1;
+  if (toque) direcao = toque;
+  if (piloto) direcao = pilotoAutomatico();
+  robo.velocidade += (direcao * 1.6 - robo.velocidade) * Math.min(1, dt * 12);   // acelera e freia suave
+  robo.x = Math.max(0.04, Math.min(0.96, robo.x + robo.velocidade * dt));
+
+  // --- novas peças ---
+  tempoProximaPeca -= dt;
+  if (tempoProximaPeca <= 0) { criarPeca(); tempoProximaPeca = Math.max(0.28, 0.85 - nivel * 0.07); }
+
+  // --- peças caindo e colisões ---
+  const roboX = robo.x * L, roboY = A - 70;
+  for (const p of pecas) {
+    p.y += velocidadeQueda() * dt;
+    p.giro += dt * (p.tipo === 'faisca' ? 9 : 2);
+    const px = p.x * L;
+    if (Math.abs(px - roboX) < robo.largura / 2 + p.tamanho * 0.6 && Math.abs(p.y - roboY) < 34) {
+      p.pegou = true;
+      if (p.tipo === 'engrenagem') {
+        pontos++;
+        for (let i = 0; i < 10; i++) particulas.push({ x: px, y: p.y, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260, vida: 0.6 });
+        if (pontos % 10 === 0) nivel++;                        // a cada 10 pontos, sobe de nível
+      } else {
+        vidas--; tremor = 0.35;
+        if (vidas <= 0) terminar();
+      }
+    }
+  }
+  pecas = pecas.filter(p => !p.pegou && p.y < A + 40);
+
+  // --- brilhos ---
+  for (const q of particulas) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 600 * dt; q.vida -= dt; }
+  particulas = particulas.filter(q => q.vida > 0);
+  tremor = Math.max(0, tremor - dt);
+}
+
+function terminar() {
+  estado = 'fim';
+  if (pontos > recorde) { recorde = pontos; localStorage.setItem('oficina-recorde', String(recorde)); }
+}
+
+// ===================== DESENHO =====================
+function desenharFundo(t) {
+  ctx.fillStyle = '#0d0f1a'; ctx.fillRect(0, 0, L, A);
+  // grade da oficina, andando devagar
+  ctx.strokeStyle = 'rgba(120, 140, 255, 0.07)'; ctx.lineWidth = 1;
+  const passo = 48, desloc = (t * 20) % passo;
+  for (let x = 0; x < L; x += passo) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, A); ctx.stroke(); }
+  for (let y = desloc - passo; y < A; y += passo) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(L, y); ctx.stroke(); }
+  // chão
+  ctx.fillStyle = '#1b1f33'; ctx.fillRect(0, A - 34, L, 34);
+  ctx.fillStyle = '#ff7a2f';
+  for (let x = 0; x < L; x += 40) ctx.fillRect(x, A - 34, 20, 4);   // faixa de segurança
+}
+
+function desenharEngrenagem(x, y, r, giro) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(giro);
+  ctx.fillStyle = '#4fa3ff';
+  ctx.beginPath();
+  for (let i = 0; i < 16; i++) {                               // 8 dentes: alterna raio grande e pequeno
+    const a = (i / 16) * Math.PI * 2, raio = i % 2 === 0 ? r : r * 0.74;
+    ctx.lineTo(Math.cos(a) * raio, Math.sin(a) * raio);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#0d0f1a'; ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2); ctx.fill();   // furo do meio
+  ctx.restore();
+}
+
+function desenharFaisca(x, y, r, giro) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(giro);
+  ctx.shadowColor = '#ffd21f'; ctx.shadowBlur = 18;
+  ctx.fillStyle = '#ffe14d';
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {                               // estrela de 5 pontas
+    const a = (i / 10) * Math.PI * 2, raio = i % 2 === 0 ? r : r * 0.42;
+    ctx.lineTo(Math.cos(a) * raio, Math.sin(a) * raio);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function desenharRobo(t) {
+  const x = robo.x * L, y = A - 70, w = robo.largura;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(robo.velocidade * 0.12);   // inclina quando anda
+  ctx.fillStyle = '#ff6a1f';
+  ctx.beginPath(); ctx.roundRect(-w / 2, -26, w, 40, 10); ctx.fill();   // corpo
+  ctx.fillStyle = '#ffd2b0';
+  ctx.beginPath(); ctx.roundRect(-w / 2 + 12, -18, w - 24, 16, 6); ctx.fill();   // visor
+  ctx.fillStyle = '#0d0f1a';
+  const olhar = robo.velocidade * 4;
+  ctx.beginPath(); ctx.arc(-12 + olhar, -10, 4, 0, Math.PI * 2); ctx.arc(12 + olhar, -10, 4, 0, Math.PI * 2); ctx.fill();   // olhos
+  ctx.strokeStyle = '#ff6a1f'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(0, -38); ctx.stroke();   // antena
+  ctx.fillStyle = Math.sin(t * 6) > 0 ? '#ffe14d' : '#ff9a4d';
+  ctx.beginPath(); ctx.arc(0, -40, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2a2f4a';                                    // rodas
+  ctx.beginPath(); ctx.arc(-w / 2 + 14, 18, 9, 0, Math.PI * 2); ctx.arc(w / 2 - 14, 18, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function texto(txt, x, y, tamanho, cor, alinhar = 'center', peso = 800) {
+  ctx.fillStyle = cor; ctx.font = `${peso} ${tamanho}px system-ui, Arial, sans-serif`;
+  ctx.textAlign = alinhar; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y);
+}
+
+function desenharPlacar() {
+  texto(`Pontos: ${pontos}`, 20, 30, 22, '#ffffff', 'left');
+  texto(`Nível ${nivel}`, L / 2, 30, 22, '#4fa3ff');
+  texto('♥'.repeat(vidas) + '♡'.repeat(Math.max(0, 3 - vidas)), L - 20, 30, 26, '#ff6a1f', 'right');
+}
+
+function desenharTelaInicio(t) {
+  ctx.fillStyle = 'rgba(13, 15, 26, 0.72)'; ctx.fillRect(0, 0, L, A);
+  texto('Oficina Maluca', L / 2, A * 0.34, Math.min(72, L * 0.11), '#ff6a1f');
+  texto('Pegue as engrenagens azuis e fuja das faíscas', L / 2, A * 0.34 + 56, Math.min(22, L * 0.045), '#c9cdf0', 'center', 500);
+  const pulso = 1 + Math.sin(t * 4) * 0.04;                       // botão "Jogar" pulsando
+  ctx.save(); ctx.translate(L / 2, A * 0.56); ctx.scale(pulso, pulso);
+  ctx.fillStyle = '#ff6a1f'; ctx.beginPath(); ctx.roundRect(-90, -30, 180, 60, 30); ctx.fill();
+  texto('Jogar', 0, 1, 26, '#ffffff'); ctx.restore();
+  texto('Setas ou A/D para mover · no celular, toque nos lados', L / 2, A * 0.68, 16, '#8a8fb3', 'center', 500);
+  if (recorde) texto(`Recorde: ${recorde}`, L / 2, A * 0.75, 18, '#ffe14d', 'center', 600);
+}
+
+function desenharTelaFim() {
+  ctx.fillStyle = 'rgba(13, 15, 26, 0.78)'; ctx.fillRect(0, 0, L, A);
+  texto('Fim de jogo', L / 2, A * 0.34, Math.min(60, L * 0.1), '#ffffff');
+  texto(`Você fez ${pontos} ponto${pontos === 1 ? '' : 's'}`, L / 2, A * 0.34 + 54, 24, '#4fa3ff', 'center', 600);
+  texto(`Recorde: ${recorde}`, L / 2, A * 0.34 + 90, 18, '#ffe14d', 'center', 600);
+  ctx.fillStyle = '#ff6a1f'; ctx.beginPath(); ctx.roundRect(L / 2 - 120, A * 0.6 - 30, 240, 60, 30); ctx.fill();
+  texto('Jogar de novo', L / 2, A * 0.6 + 1, 24, '#ffffff');
+}
+
+// ===================== LAÇO PRINCIPAL =====================
+let ultimo = performance.now();
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;   // segundos desde o último quadro
+  const t = agora / 1000;
+  atualizar(dt);
+  ctx.save();
+  if (tremor > 0) ctx.translate((Math.random() - 0.5) * 12 * tremor, (Math.random() - 0.5) * 12 * tremor);
+  desenharFundo(t);
+  for (const p of pecas) (p.tipo === 'engrenagem' ? desenharEngrenagem : desenharFaisca)(p.x * L, p.y, p.tamanho, p.giro);
+  for (const q of particulas) { ctx.globalAlpha = Math.max(0, q.vida / 0.6); ctx.fillStyle = '#9fd0ff'; ctx.fillRect(q.x, q.y, 4, 4); }
+  ctx.globalAlpha = 1;
+  desenharRobo(t);
+  ctx.restore();
+  if (estado === 'jogando') desenharPlacar();
+  if (estado === 'inicio') desenharTelaInicio(t);
+  if (estado === 'fim') desenharTelaFim();
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+
+// ===================== EXTRA: PILOTO AUTOMÁTICO =====================
+// Só para gravar o vídeo da apresentação (abra com ?demo no endereço): o robô joga sozinho.
+const piloto = /[?&]demo\b/.test(location.search);
+function pilotoAutomatico() {
+  const roboY = A - 70;
+  let alvo = null, melhor = Infinity;
+  for (const p of pecas) {
+    if (p.tipo !== 'engrenagem' || p.y > roboY) continue;
+    const d = roboY - p.y;
+    if (d < melhor) { melhor = d; alvo = p; }
+  }
+  let x = alvo ? alvo.x : 0.5;
+  for (const p of pecas) {                                       // desvia das faíscas que estão chegando
+    if (p.tipo === 'faisca' && roboY - p.y < 140 && roboY - p.y > -10 && Math.abs(p.x - robo.x) * L < robo.largura) x = robo.x + (p.x > robo.x ? -0.2 : 0.2);
+  }
+  const dif = x - robo.x;
+  return Math.abs(dif) < 0.01 ? 0 : Math.sign(dif);
+}
+if (piloto) setTimeout(comecar, 1500);
+</script>
+</body>
+</html>

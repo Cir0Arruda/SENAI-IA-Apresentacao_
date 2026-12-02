@@ -91,7 +91,7 @@ async function tour(page, mobile) {
   await sleep(600);
   const first = await active(page);
   check('Abre direto no slide 1 pelo endereço #1', first.i === 0, `slide ${first.i + 1}`);
-  check('A apresentação tem 28 slides', first.total === 28, `${first.total}`);
+  check('A apresentação tem 34 slides', first.total === 34, `${first.total}`);
   const labs = await page.evaluate(() => {
     const l = [...document.querySelectorAll('.lab-head')]; const o = document.querySelector('.slide[data-id="translate"] .lab-o[data-k="0"]');
     o.click(); return { n: l.length, pts: document.querySelector('.slide[data-id="translate"] .lab-pts').textContent, cos: !!document.querySelector('.slide[data-id="cosmos"] #cos-canvas') };
@@ -169,16 +169,16 @@ async function desktop(browser) {
   check('Fontes com as referências dos tópicos 1.1–1.6 e do estúdio (41 no total)', nRefs === 41, `${nRefs}`);
   const refOk = await page.$$eval('.slide.active .ref', r => r.every(x => /^https:\/\//.test(x.href) && x.target === '_blank' && /noopener/.test(x.rel)));
   check('Todas as referências abrem em nova aba com https e noopener', refOk);
-  await tap(page, '.dock-chips [data-goto="24"]'); await sleep(500);
+  await tap(page, '.dock-chips [data-goto="30"]'); await sleep(500);
   a = await active(page);
   check('Chip "Quiz" leva ao quiz', a.id === 'quiz', a.id);
   await tap(page, '.rail-btn[data-sec="video"]'); await sleep(500);
   a = await active(page);
   check('Barra lateral → Vídeo abre o início do estúdio', a.id === 'video', a.id);
-  await tap(page, '.slide.active [data-goto="19"]'); await sleep(500);
+  await tap(page, '.slide.active [data-goto="25"]'); await sleep(500);
   a = await active(page);
   const railOn = await page.$eval('.rail-btn[data-sec="video"]', b => b.classList.contains('on'));
-  check('Botão "Ver o fluxo completo" leva ao slide 20 e a seção fica marcada', a.id === 'vflow' && railOn, `${a.id} · seção ${railOn}`);
+  check('Botão "Ver o fluxo completo" leva ao slide 26 e a seção fica marcada', a.id === 'vflow' && railOn, `${a.id} · seção ${railOn}`);
 
   // 20 · fluxo completo
   const autoNext = await waitFor(page, () => document.querySelector('#vf-steps button.on')?.dataset.s === '2', 7000);
@@ -276,7 +276,7 @@ async function desktop(browser) {
   // teclado no slide: Home/End
   await page.keyboard.press('End'); await sleep(400);
   a = await active(page);
-  check('Tecla End vai para o último slide', a.i === 27, `${a.i + 1}`);
+  check('Tecla End vai para o último slide', a.i === 33, `${a.i + 1}`);
   await page.keyboard.press('Home'); await sleep(400);
   a = await active(page);
   check('Tecla Home volta ao primeiro slide', a.i === 0);
@@ -294,10 +294,10 @@ async function mobile(browser) {
   const dm = await page.evaluate(() => { const c = document.querySelector('.deep-card').getBoundingClientRect(); return { l: c.left, r: c.right, w: innerWidth, sw: document.documentElement.scrollWidth }; });
   check('Celular: "Saiba mais" cabe na tela, sem rolagem lateral', dm.l >= 0 && dm.r <= dm.w && dm.sw <= dm.w, JSON.stringify(dm));
   await tap(page, '#deep .deep-x'); await sleep(450);
-  await goto(page, 19);
+  await goto(page, 25);
   const steps = await page.$$eval('#vf-steps button', b => b.filter(x => x.getBoundingClientRect().width > 100).length);
   check('Celular: etapas do fluxo visíveis e clicáveis', steps === 6, `${steps}`);
-  await goto(page, 21);
+  await goto(page, 27);
   const t3 = await page.$eval('.t3-view', v => v.getBoundingClientRect().width);
   check('Celular: cena 3D cabe na largura', t3 > 250 && t3 <= 375, `${Math.round(t3)} px`);
   check('Console sem erros', errors.length === 0, errors.slice(0, 3).join(' | '));

@@ -8,10 +8,12 @@ Apresentação interativa sobre Inteligência Artificial, feita em HTML para o G
 
 A rede do SENAI bloqueia muito JavaScript, e os computadores da sala nem sempre aguentam o 3D ao vivo. Por isso:
 
-- **Por padrão, as cenas pesadas passam como vídeo**: a galáxia da abertura (`assets/video/galaxia.mp4`, em loop) e o final "Do Big Bang ao SENAI" (`assets/video/bigbang.mp4`, 1min18, com as legendas e o relógio cósmico na imagem). Rodam lisos em qualquer computador.
+- **Por padrão, as cenas pesadas passam como vídeo**: a galáxia da abertura (`assets/video/galaxia.mp4`, em loop) e o final "Do Big Bang ao SENAI" (`assets/video/bigbang.mp4`, 1min18, só a imagem: sem legendas, rótulos nem selo; o único texto é o "Obrigado!" que a própria cena 3D desenha no fim). Rodam lisos em qualquer computador.
 - **Botão "Explorar em 3D"** (na abertura) ou **"Explorar a escola em 3D"** (no fim do Big Bang): carrega a versão interativa ao vivo. Também abre direto com `?3d` no endereço.
 - **Nada vem de CDN**: o three.js (r170), o decodificador Draco e as texturas da Terra ficam no próprio site (`assets/vendor/three`, `assets/tex/terra`).
-- **Com o JavaScript desligado**, a página ainda funciona: os slides aparecem um embaixo do outro e os vídeos tocam sozinhos.
+- **Com o JavaScript desligado**, a página ainda funciona: os slides aparecem um embaixo do outro e **cada demonstração animada vira um vídeo** que toca sozinho (`assets/video/slides/*.mp4`, 19 slides: tradução, chatbot, resumo, montador de prompt, agentes, Excel, terminal, estúdio de vídeo…). O quiz abre as respostas com um clique (`<details>`, sem JavaScript). As regras ficam em `assets/css/nojs.css`.
+- **Se a rede bloquear só os arquivos `.js`** (e não o JavaScript todo), um script curto logo depois do `main.js` percebe que ele não carregou e liga o mesmo modo: slides empilhados e demonstrações em vídeo.
+- **Como as demonstrações são gravadas** (`tools/gravar-slides.mjs`): cada slide é aberto com o relógio virtual (inclusive `setTimeout`) e a animação automática dele é filmada quadro a quadro, a 24 quadros/s. Para regravar depois de mudar um slide: `node tools/gravar-slides.mjs chatbot prompt` (ou sem nomes, para todos).
 - A cena 3D do estúdio também tem vídeo (`assets/video/estudio-3d.mp4`), usado quando o navegador não tem WebGL.
 
 **Como os vídeos são gravados** (`tools/gravar-videos.mjs`): o site é aberto num Chrome automático com o relógio trocado por um relógio virtual. A cada passo o tempo anda exatamente 1/30 s e a tela é fotografada, então o vídeo sai fluido mesmo num computador sem placa de vídeo, que leva segundos por quadro. O Big Bang é gravado no GitHub Actions (`.github/workflows/gravar-videos.yml`), em 6 trechos ao mesmo tempo, porque lá a internet baixa as imagens de satélite durante a gravação. Para gravar de novo depois de mudar a cena: aba **Actions → Gravar vídeo do Big Bang → Run workflow**. A galáxia e o estúdio: `node tools/gravar-videos.mjs galaxia` e `node tools/gravar-videos.mjs estudio`.
@@ -54,7 +56,7 @@ Ao abrir o site aparece uma galáxia 3D, escrita com o Claude Code, como exemplo
 
 **Referências do buraco negro e das estrelas:** [javascript-blackhole](https://github.com/flightlesstux/javascript-blackhole), [Gargantua em three.js](https://discourse.threejs.org/t/gargantua-a-ray-traced-black-hole-in-my-portfolio-webgl-one-draw-call/94960), [oseiskar/black-hole](https://github.com/oseiskar/black-hole), [Galaxy Generator (Three.js Journey)](https://www.threejs-journey.com/lessons/galaxy-generator), [Particles Galaxy (Codrops)](https://tympanus.net/codrops/2022/06/21/creating-a-particles-galaxy-with-three-js).
 
-## Conteúdo (28 slides)
+## Conteúdo (34 slides)
 
 | Tema | Exemplo interativo |
 |---|---|
@@ -70,6 +72,12 @@ Ao abrir o site aparece uma galáxia 3D, escrita com o Claude Code, como exemplo
 | 1.4 Geração de conteúdo | Imagem "nascendo" do ruído, como num modelo de difusão |
 | 1.5 Resumo de texto | Resumo extrativo × abstrativo, e resumo real com o Gemini |
 | 1.6 Elaboração de prompts | Montador de prompt com medidor de qualidade e teste real no Gemini |
+| 1.7 A receita de um prompt completo | Um pedido real colorido nas 7 partes (papel, contexto, tarefa, formato, exemplo, restrições, critério de pronto) e um modelo para copiar |
+| 1.8 8 técnicas | Exemplos, raciocínio passo a passo, deixar a IA perguntar, dividir em etapas, separar as partes, definir a saída, autocrítica e pedir a incerteza, cada uma com um prompt de exemplo |
+| 1.9 Converse até ficar bom | O ciclo pedir → ler → ajustar → conferir, uma conversa real de ajuste e frases prontas para melhorar a resposta |
+| 1.10 Prompts prontos | 6 prompts para copiar: estudar para a prova, relatório de aula prática, entender um erro no código, revisar texto, plano de estudos e treinar entrevista de estágio |
+| 1.11 Crie um jogo com o Gemini | Passo a passo com o Gemini (conta de estudante do SENAI, Gemini Plus) e o Canvas, o prompt completo do jogo "Oficina Maluca" e o vídeo do jogo pronto |
+| 1.12 Publique no GitHub Pages | Os 6 passos para pôr o jogo na internet de graça, como fica o link e o que conferir se não funcionar |
 | Extra: agentes | Ciclo pensar → agir → observar → repetir |
 | Extra: Claude + Excel | Animação do Claude criando fórmulas, formatação e gráfico numa planilha |
 | Extra: Claude Code e Codex | Terminal animado criando esta apresentação |
@@ -83,6 +91,10 @@ Ao abrir o site aparece uma galáxia 3D, escrita com o Claude Code, como exemplo
 | Estúdio · mão na massa | 4 desafios para fazer em aula, com o pedido pronto para copiar |
 | Ética, Quiz e Fontes | Checklist, quiz de 6 perguntas e 41 referências |
 | **Final: do Big Bang ao SENAI** | 1min18 num plano-sequência só, sem cortes nem transições: do ponto inicial até o pátio da escola, com relógio cósmico, capítulos clicáveis e câmera livre no fim |
+
+## Jogo de exemplo: Oficina Maluca
+
+`jogo/index.html` é o jogo do slide 1.11, feito com IA a partir do mesmo prompt mostrado no slide: um arquivo só, com HTML, CSS e JavaScript, sem bibliotecas nem imagens. Como o site está no GitHub Pages, ele já está publicado em https://cir0arruda.github.io/SENAI-IA-Apresentacao_/jogo/ (exatamente o que o slide 1.12 ensina a fazer). Setas ou A/D para mover; no celular, toque nos lados da tela. Com `?demo` no endereço, o robô joga sozinho (é assim que o vídeo `assets/video/jogo.mp4` foi gravado, com `node tools/gravar-slides.mjs jogo`).
 
 ## Final: do Big Bang ao SENAI Iracemápolis
 
@@ -176,12 +188,15 @@ npx http-server . -p 5173
 Os testes abrem o site num Chrome automático, clicam como uma pessoa e conferem, no computador e no celular:
 
 - `galaxy.test.mjs` (49 verificações): nada estoura em branco na abertura nem no mergulho no braço; 7 tipos de nebulosa; centro brilhante, dois braços, contraste e cores medidos nos pixels; o voo atravessa um tipo diferente de nebulosa a cada viagem, sem cortes; o fundo do sistema mostra o braço sem a faixa estourada; o buraco negro entra com transição suave; planetas, botão Iniciar e volta pela barra lateral;
-- `slides.test.mjs` (47 verificações): os 27 slides pelo teclado, nada saindo da tela, o *Saiba mais* dos tópicos 1.1 a 1.6 (abas, números, teclado, fechar), atalhos da barra lateral e da barra de baixo, a automação de dados separada do vídeo, todas as demos do estúdio (etapas, níveis, 3D, botões de copiar) e o console sem erros.
+- `slides.test.mjs` (53 verificações): os 34 slides pelo teclado, nada saindo da tela, o *Saiba mais* dos tópicos 1.1 a 1.6 (abas, números, teclado, fechar), atalhos da barra lateral e da barra de baixo, a automação de dados separada do vídeo, todas as demos do estúdio (etapas, níveis, 3D, botões de copiar) e o console sem erros.
 
 - `viagem-60fps.test.mjs` (7 verificações): a viagem galáxia → sistema → galáxia com o relógio virtual a 60 quadros/s exatos. As medidas de "sem corte" do `galaxy.test.mjs` dependem dos quadros por segundo e ficam instáveis num computador sem placa de vídeo (1 a 20 quadros/s); aqui valem em qualquer computador (velocidade ×0,85 na ida e ×1,01 na volta).
 
+- `nojs.test.mjs`: abre a apresentação com o JavaScript desligado e, depois, só com os arquivos `.js` bloqueados; confere que todos os slides aparecem, que cada demonstração animada vira um vídeo que toca sozinho, que o quiz abre as respostas e que os vídeos são leves.
+
 ```bash
 npm i -D puppeteer
+node tests/nojs.test.mjs
 node tests/galaxy.test.mjs
 node tests/slides.test.mjs
 node tests/viagem-60fps.test.mjs

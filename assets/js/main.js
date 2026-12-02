@@ -1,4 +1,5 @@
 /* IA na Prática · navegação, demos animadas e Gemini ao vivo */
+window.__mainOK = true;   // o index.html confere isto: sem o main.js, a página passa para o modo sem JavaScript
 (() => {
   'use strict';
 

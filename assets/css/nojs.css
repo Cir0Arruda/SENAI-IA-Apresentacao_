@@ -1,0 +1,29 @@
+/* =========================================================
+   Modo sem JavaScript (rede da escola bloqueando scripts):
+   todos os slides um embaixo do outro, e o que era animação em JavaScript
+   passa como vídeo. Carregado pelo <noscript> do index.html ou, se só os
+   arquivos .js forem bloqueados, pelo script de reserva logo após o main.js.
+   ========================================================= */
+body { overflow: auto; height: auto; }
+.shell { position: relative; inset: auto; margin: 16px; display: block; padding: 14px; }
+.rail, .topbar .top-actions, .bottombar, .bot, .gm-btn, .deep-btn, .cos-ctrl, .cos-fs, .cos-cap, .cos-side, .cos-labels, .cos-exit, .cos-end, .cos-free-tip, .cos-info, #cos-canvas, .t3-view canvas, .t3-hud { display: none !important; }
+.stage { display: block; overflow: visible; }
+.slides { display: block; }
+.slide { position: relative !important; inset: auto; opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; overflow: visible; padding-top: 28px; border-top: 1px solid rgba(21, 21, 29, .1); }
+.slide [data-anim] { opacity: 1 !important; animation: none !important; }
+.cos-view, .t3-view { min-height: 0; aspect-ratio: 16 / 9; }
+.cos-video, .t3-video { display: block !important; }
+.nojs-hero { display: block !important; }
+/* slides com demonstração animada: no lugar dela, o vídeo da demonstração rodando sozinha */
+.slide[data-vid] > .wrap { display: none !important; }
+.nojs-vid { display: block; width: 100%; height: auto; border-radius: 24px; background: #f4f2fb; box-shadow: 0 20px 50px -30px rgba(54, 52, 130, .45); }
+.gx { display: none !important; }   /* a abertura em 3D precisa de JavaScript: no lugar dela, o vídeo da galáxia */
+/* quiz sem JavaScript: cada pergunta abre a resposta com um clique (<details>) */
+.quiz.demo { display: none !important; }
+.quiz-static { display: grid; gap: 10px; }
+.qs { padding: 14px 18px; }
+.qs summary { cursor: pointer; font-size: 16px; color: var(--ink); }
+.qs ol { margin: 10px 0 6px; padding-left: 22px; font-size: 14.5px; color: var(--ink-2); }
+.qs li.ok { color: var(--green); font-weight: 600; }
+.qs li.ok::after { content: "  ✓ resposta certa"; font-size: 12.5px; }
+.qs p { margin: 0; font-size: 14px; color: var(--ink-2); }
