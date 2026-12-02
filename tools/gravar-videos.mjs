@@ -106,13 +106,14 @@ if (which === 'galaxia') {
 }
 
 if (which === 'bigbang') {
-  // o final inteiro, com as legendas e o relógio cósmico gravados na imagem
+  // o final inteiro, só a imagem (sem legendas nem rótulos)
   await page.goto(BASE + '?teste&gravar', { waitUntil: 'load' });
   const idx = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.dataset.id === 'cosmos'));   // o número do slide muda quando entram slides novos
   await page.goto(BASE + `?teste&gravar&slide=${idx + 1}#${idx + 1}`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.IACosmos && window.IADemos?.cosmos, null, { timeout: 120000, polling: 250 });
   await page.evaluate(() => { if (!document.querySelector('.cos.cinema')) window.IADemos.cosmos.enter(); });
-  await HIDE('.cos-ctrl,.cos-exit,.cos-fs,.cos-free-tip,.cos-end{display:none!important}.cos-label{transition:none}');
+  // só a imagem: sem legendas, rótulos, selo e painéis. O único texto é o "Obrigado!" que a própria cena 3D desenha no fim
+  await HIDE('.cos-ctrl,.cos-exit,.cos-fs,.cos-free-tip,.cos-end,.cos-cap,.cos-side,.cos-labels,.cos-info{display:none!important}');
   // carrega tudo antes de gravar: Terra, satélite, escola em 3D (o download acontece em tempo real)
   for (const t of [44, 50, 56, 60, 63, 66, 70]) { await page.evaluate(x => window.IACosmos.seek(x), t); await step(2); await sleep(2500); }
   for (let k = 0; k < 60; k++) { const s = await page.evaluate(() => window.IACosmos.state()); if (s.site && s.tiles > 100) break; await step(); await sleep(1000); }
