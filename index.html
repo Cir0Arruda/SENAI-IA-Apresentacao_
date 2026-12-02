@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="assets/css/galaxy.css">
   <link rel="stylesheet" href="assets/css/cosmos.css">
   <link rel="stylesheet" href="assets/css/labs.css">
+  <link rel="stylesheet" href="assets/css/prompts.css">
   <script>
     /* A abertura (galáxia) aparece quando o site é aberto sem um slide no endereço */
     window.__startHash = location.hash;
@@ -298,10 +299,10 @@
       <button class="rail-btn" data-goto="2" data-sec="fund" title="Fundamentos da IA" aria-label="Fundamentos da IA"><svg class="i"><use href="#i-brain"/></svg></button>
       <button class="rail-btn" data-goto="6" data-sec="ferr" title="Ferramentas de IA" aria-label="Ferramentas de IA"><svg class="i"><use href="#i-languages"/></svg></button>
       <button class="rail-btn" data-goto="11" data-sec="prompt" title="Elaboração de prompts" aria-label="Elaboração de prompts"><svg class="i"><use href="#i-sparkles"/></svg></button>
-      <button class="rail-btn" data-goto="12" data-sec="agentes" title="Agentes de IA e Claude Code" aria-label="Agentes de IA e Claude Code"><svg class="i"><use href="#i-bot"/></svg></button>
-      <button class="rail-btn" data-goto="16" data-sec="auto" title="Automação de dados" aria-label="Automação de dados"><svg class="i"><use href="#i-chart"/></svg></button>
-      <button class="rail-btn" data-goto="18" data-sec="video" title="Estúdio de vídeo" aria-label="Estúdio de vídeo"><svg class="i"><use href="#i-film"/></svg></button>
-      <button class="rail-btn" data-goto="25" data-sec="fontes" title="Fontes" aria-label="Fontes"><svg class="i"><use href="#i-book"/></svg></button>
+      <button class="rail-btn" data-goto="18" data-sec="agentes" title="Agentes de IA e Claude Code" aria-label="Agentes de IA e Claude Code"><svg class="i"><use href="#i-bot"/></svg></button>
+      <button class="rail-btn" data-goto="22" data-sec="auto" title="Automação de dados" aria-label="Automação de dados"><svg class="i"><use href="#i-chart"/></svg></button>
+      <button class="rail-btn" data-goto="24" data-sec="video" title="Estúdio de vídeo" aria-label="Estúdio de vídeo"><svg class="i"><use href="#i-film"/></svg></button>
+      <button class="rail-btn" data-goto="31" data-sec="fontes" title="Fontes" aria-label="Fontes"><svg class="i"><use href="#i-book"/></svg></button>
       <button class="rail-btn gx-rail" id="gx-open" title="Voltar para a galáxia" aria-label="Voltar para a galáxia"><svg class="i"><use href="#i-spiral"/></svg></button>
       <span class="rail-logo" aria-hidden="true">IA</span>
     </nav>
@@ -353,7 +354,7 @@
                 <strong>Traduzir, perguntar, conversar, criar, resumir e escrever prompts.</strong>
                 <small>1 · Ferramentas de IA</small>
               </button>
-              <button class="glass card feature" data-goto="12" data-anim>
+              <button class="glass card feature" data-goto="18" data-anim>
                 <span class="f-ico f-dark"><svg><use href="#i-bot"/></svg></span>
                 <strong>Agentes automatizando o Excel, skills e vídeos com o Claude Code.</strong>
                 <small>Extra + Bônus</small>
@@ -382,9 +383,11 @@
               <button class="glass ag" data-goto="9" data-anim><b>1.4</b><span>Geração de conteúdo</span><svg class="i ag-i"><use href="#i-palette"/></svg></button>
               <button class="glass ag" data-goto="10" data-anim><b>1.5</b><span>Resumo de texto</span><svg class="i ag-i"><use href="#i-file-text"/></svg></button>
               <button class="glass ag" data-goto="11" data-anim><b>1.6</b><span>Elaboração de prompts</span><svg class="i ag-i"><use href="#i-sparkles"/></svg></button>
-              <button class="glass ag accent wide" data-goto="12" data-anim><b>Extra</b><span>Agentes de IA, Claude Code e Excel</span><svg class="i ag-i"><use href="#i-bot"/></svg></button>
-              <button class="glass ag accent wide" data-goto="16" data-anim><b>Automação</b><span>Planilhas que viram relatório e workflows que rodam sozinhos</span><svg class="i ag-i"><use href="#i-chart"/></svg></button>
-              <button class="glass ag dark wide" data-goto="18" data-anim><b>Estúdio</b><span>Vídeos com o Claude: do título animado ao 3D</span><svg class="i ag-i"><use href="#i-film"/></svg></button>
+              <button class="glass ag" data-goto="12" data-anim><b>1.7–1.10</b><span>Prompts avançados</span><svg class="i ag-i"><use href="#i-target"/></svg></button>
+              <button class="glass ag" data-goto="16" data-anim><b>1.11–1.12</b><span>Crie um jogo e publique</span><svg class="i ag-i"><use href="#i-trophy"/></svg></button>
+              <button class="glass ag accent wide" data-goto="18" data-anim><b>Extra</b><span>Agentes de IA, Claude Code e Excel</span><svg class="i ag-i"><use href="#i-bot"/></svg></button>
+              <button class="glass ag accent wide" data-goto="22" data-anim><b>Automação</b><span>Planilhas que viram relatório e workflows que rodam sozinhos</span><svg class="i ag-i"><use href="#i-chart"/></svg></button>
+              <button class="glass ag dark wide" data-goto="24" data-anim><b>Estúdio</b><span>Vídeos com o Claude: do título animado ao 3D</span><svg class="i ag-i"><use href="#i-film"/></svg></button>
             </div>
           </div>
         </section>
@@ -863,6 +866,255 @@
           </div>
         </section>
 
+        <!-- 1.7 · ANATOMIA DO PROMPT -->
+        <section class="slide" data-id="panatomy" data-title="Mostre a receita completa de um bom prompt" data-bubble="Cada cor é uma parte do pedido">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag">1.7 · Prompts</span>
+              <h2>A receita de um prompt <em class="serif">completo</em></h2>
+              <p>Um bom prompt tem até 7 partes. Nem sempre você precisa de todas, mas quanto mais a tarefa importa, mais partes valem a pena. Veja um pedido real, montado parte por parte.</p>
+            </header>
+            <div class="pa-grid">
+              <div class="glass card pa-anat" data-anim>
+                <div class="card-k">Um pedido completo, colorido por parte</div>
+                <p class="pa-text">
+                  <span class="pa p1"><i>1 · Papel</i>Você é um instrutor de Segurança do Trabalho do SENAI, experiente e didático.</span>
+                  <span class="pa p2"><i>2 · Contexto</i>Dou aula para uma turma de 30 alunos do 1º ano do técnico em Mecânica, de 15 a 17 anos. Na semana que vem eles usam o torno pela primeira vez.</span>
+                  <span class="pa p3"><i>3 · Tarefa</i>Crie um checklist de segurança para eles conferirem antes de ligar o torno.</span>
+                  <span class="pa p4"><i>4 · Formato</i>Uma tabela com 3 colunas: item, o que conferir e por quê. No máximo 10 linhas.</span>
+                  <span class="pa p5"><i>5 · Exemplo</i>Linha de exemplo: Óculos de proteção | estão no rosto, sem riscos | cavacos podem voar nos olhos.</span>
+                  <span class="pa p6"><i>6 · Restrições</i>Linguagem simples, sem siglas sem explicação. Siga a NR-12. Não invente normas: se não tiver certeza, avise.</span>
+                  <span class="pa p7"><i>7 · Critério de pronto</i>Antes de entregar, confira se cada item pode ser verificado em menos de 10 segundos.</span>
+                </p>
+              </div>
+              <div class="pa-side">
+                <article class="glass card lab pa-tpl" data-anim>
+                  <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-copy"/></svg></span><div><b>Modelo para copiar</b><small>troque o que está entre [colchetes]</small></div></div>
+                  <p class="lab-p mono">Você é [papel/especialista].
+Contexto: [quem é você, para quem é, para que serve, o que já existe].
+Tarefa: [verbo claro: crie, liste, compare, explique, corrija].
+Formato: [tabela, tópicos, texto de X linhas, código].
+Exemplo: [um modelo do que você espera].
+Restrições: [tamanho, tom, o que evitar, regras a seguir].
+Antes de responder, [critério de qualidade / faça perguntas se faltar algo].</p>
+                  <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar modelo</button>
+                </article>
+                <div class="glass card pa-why" data-anim>
+                  <div class="card-k">Por que funciona</div>
+                  <ul class="lab-list">
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span><b>Papel</b> escolhe o vocabulário e o nível de detalhe.</span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span><b>Contexto</b> é o que a IA não tem como adivinhar.</span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span><b>Formato e exemplo</b> mostram o "jeitão" da resposta.</span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span><b>Restrições e critério</b> evitam enrolação e invenção.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="g3 mini">
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-target"/></svg>Seja específico</b>Troque "um texto curto" por "3 frases". Troque "para jovens" por "para alunos de 16 anos do técnico".</div>
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-check-circle"/></svg>Diga o que fazer</b>"Use frases curtas" funciona melhor do que "não escreva difícil". Diga o que você quer, não só o que evitar.</div>
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-file-text"/></svg>Cole o material</b>Texto da apostila, enunciado da prova, código com erro: com o original na frente, a IA inventa bem menos.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.8 · TÉCNICAS -->
+        <section class="slide" data-id="ptech" data-title="Ensine técnicas que mudam a qualidade da resposta" data-bubble="Oito truques que os profissionais usam">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag">1.8 · Prompts</span>
+              <h2>8 técnicas que <em class="serif">mudam</em> a resposta</h2>
+              <p>São as mesmas recomendações dos guias oficiais do Google (Gemini), da OpenAI e da Anthropic. Cada uma resolve um problema comum.</p>
+            </header>
+            <div class="pt-grid">
+              <div class="glass card pt" data-anim><span class="pt-n">1</span><b>Dê exemplos</b><small>quando o formato importa</small><p class="mono">Classifique a peça como OK ou DEFEITO.<br>"risco de 2 mm" → DEFEITO<br>"pintura uniforme" → OK<br>"rebarba na borda" → ?</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">2</span><b>Peça o raciocínio</b><small>contas, lógica, diagnóstico</small><p class="mono">Resolva passo a passo e mostre cada conta antes de dar a resposta final.</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">3</span><b>Deixe a IA perguntar</b><small>quando falta informação</small><p class="mono">Antes de responder, me faça até 5 perguntas sobre o que você precisa saber.</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">4</span><b>Divida em etapas</b><small>tarefas grandes</small><p class="mono">1º: liste os tópicos. (eu aprovo)<br>2º: escreva o tópico 1.<br>3º: revise tudo junto.</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">5</span><b>Separe as partes</b><small>textos longos colados</small><p class="mono">&lt;texto&gt; …apostila… &lt;/texto&gt;<br>&lt;tarefa&gt; 5 perguntas sobre o texto &lt;/tarefa&gt;</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">6</span><b>Defina a saída</b><small>para colar em outro lugar</small><p class="mono">Responda só com uma tabela: nome | nota | situação. Sem texto antes nem depois.</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">7</span><b>Peça a autocrítica</b><small>trabalhos importantes</small><p class="mono">Agora revise sua resposta: o que está errado, faltando ou confuso? Corrija e me mostre a versão final.</p></div>
+              <div class="glass card pt" data-anim><span class="pt-n">8</span><b>Peça a incerteza</b><small>contra a "alucinação"</small><p class="mono">Se não tiver certeza de um dado, escreva "não sei" em vez de chutar. No fim, liste o que eu devo conferir.</p></div>
+            </div>
+            <div class="glass card pt-foot" data-anim><svg class="i"><use href="#i-bulb"/></svg><span><b>Dica:</b> comece simples. Se a resposta vier ruim, descubra <b>o que faltou</b> (contexto? exemplo? formato?) e acrescente só essa parte. É assim que se aprende a escrever prompts.</span></div>
+          </div>
+        </section>
+
+        <!-- 1.9 · O CICLO DO PROMPT -->
+        <section class="slide" data-id="piterate" data-title="Mostre como melhorar a resposta conversando" data-bubble="A 1ª resposta é só o rascunho">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag">1.9 · Prompts</span>
+              <h2>Converse até ficar <em class="serif">bom</em></h2>
+              <p>Ninguém acerta o prompt de primeira, nem os profissionais. O segredo é tratar a resposta como um <b>rascunho</b> e ir ajustando, como numa conversa com um colega.</p>
+            </header>
+            <div class="pi-grid">
+              <div class="glass card pi-cycle" data-anim>
+                <div class="card-k">O ciclo</div>
+                <ol class="vsteps">
+                  <li><b>Peça</b><span>Com papel, contexto, tarefa e formato.</span></li>
+                  <li><b>Leia de verdade</b><span>Está certo? Está no nível da turma? Falta algo?</span></li>
+                  <li><b>Ajuste uma coisa por vez</b><span>"Mais curto", "com exemplo da oficina", "em tabela".</span></li>
+                  <li><b>Confira</b><span>Números, nomes, normas e fontes: você é quem assina.</span></li>
+                </ol>
+              </div>
+              <div class="glass card pi-chat" data-anim>
+                <div class="card-k">Uma conversa de verdade</div>
+                <div class="pi-msg me">Explique o que é corrente elétrica.</div>
+                <div class="pi-msg ai">Corrente elétrica é o fluxo ordenado de portadores de carga elétrica através de um condutor, medido em ampères (A), definido como a quantidade de carga…</div>
+                <div class="pi-msg me">Muito difícil. Explique para um aluno de 15 anos, com uma comparação do dia a dia, em 3 frases.</div>
+                <div class="pi-msg ai">Pense numa mangueira: a água que passa por ela é como a corrente. Quanto mais água por segundo, maior a corrente. Ela é medida em ampères, como a vazão é medida em litros por segundo.</div>
+                <div class="pi-msg me">Ótimo! Agora me faça 3 perguntas para eu ver se entendi.</div>
+              </div>
+              <div class="glass card pi-phrases" data-anim>
+                <div class="card-k">Frases de ajuste</div>
+                <ul class="pi-list">
+                  <li>"Resuma em 5 tópicos."</li>
+                  <li>"Explique como se eu tivesse 12 anos."</li>
+                  <li>"Dê um exemplo da indústria / da oficina."</li>
+                  <li>"Coloque em uma tabela."</li>
+                  <li>"Mantenha tudo, mas mude o tom para formal."</li>
+                  <li>"Do que você não tem certeza?"</li>
+                  <li>"Mostre 3 versões diferentes."</li>
+                  <li>"Continue de onde parou."</li>
+                </ul>
+              </div>
+            </div>
+            <div class="g3 mini">
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-alert"/></svg>A IA erra com confiança</b>Ela pode inventar uma norma, um número ou uma referência que não existe. Isso se chama "alucinação". Confira nas fontes.</div>
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-refresh"/></svg>Começou mal? Recomece</b>Se a conversa ficou confusa, abra um chat novo e escreva um prompt melhor com o que você aprendeu.</div>
+              <div class="glass card sm warn" data-anim><b><svg class="i"><use href="#i-lock"/></svg>Nada de dados sigilosos</b>Não cole senhas, CPF, dados de clientes ou segredos da empresa. O que você escreve pode ser guardado.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.10 · PROMPTS PRONTOS -->
+        <section class="slide" data-id="pready" data-title="Dê prompts prontos para o dia a dia do aluno" data-bubble="Copie, troque os colchetes e use">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag">1.10 · Prompts</span>
+              <h2>Prompts prontos para o <em class="serif">dia a dia</em> no SENAI</h2>
+              <p>Copie, cole no Gemini e troque o que está entre [colchetes]. Cada um já tem papel, contexto, tarefa e formato.</p>
+            </header>
+            <div class="pr-grid">
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-grad"/></svg></span><div><b>Estudar para a prova</b><small>vira um professor particular</small></div></div>
+                <p class="lab-p">Você é meu professor de [matéria]. Tenho prova sobre [assunto] em [data]. Me faça 10 perguntas, uma por vez, do fácil ao difícil. Espere minha resposta, diga se acertei, explique o erro com um exemplo e só então faça a próxima. No fim, diga em quais temas eu preciso estudar mais.</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-file-text"/></svg></span><div><b>Relatório de aula prática</b><small>organiza suas anotações</small></div></div>
+                <p class="lab-p">Organize minhas anotações da aula prática de [tema] em um relatório com: objetivo, materiais, procedimento em passos numerados, resultados e conclusão. Use linguagem técnica simples. Não invente medidas: onde faltar dado, escreva [completar]. Anotações: [cole aqui].</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-code"/></svg></span><div><b>Entender um erro no código</b><small>para Python, Arduino, CLP…</small></div></div>
+                <p class="lab-p">Sou iniciante em [linguagem]. Meu código deveria [o que deveria fazer], mas aparece este erro: [cole o erro]. Explique a causa em palavras simples, mostre só a linha corrigida e me diga como evitar esse erro da próxima vez. Código: [cole aqui].</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-pen"/></svg></span><div><b>Revisar um texto ou e-mail</b><small>sem perder o seu jeito</small></div></div>
+                <p class="lab-p">Revise o texto abaixo: corrija ortografia e concordância e deixe as frases mais claras, mas mantenha o meu estilo e o tamanho. Depois liste cada mudança que você fez e o motivo. Texto: [cole aqui].</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-clock"/></svg></span><div><b>Plano de estudos</b><small>cabe na sua rotina</small></div></div>
+                <p class="lab-p">Monte um plano de estudos de [X] semanas para [objetivo]. Tenho [Y] horas por dia, trabalho de [horário] e estudo no SENAI à [noite/tarde]. Faça uma tabela com dia, tema, tempo e um exercício prático. Comece pelo mais básico e deixe uma revisão no fim de cada semana.</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+              <article class="glass card lab" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-users"/></svg></span><div><b>Treinar entrevista de estágio</b><small>simulação realista</small></div></div>
+                <p class="lab-p">Simule uma entrevista de estágio para [vaga] na empresa [tipo de empresa]. Você é o recrutador. Faça uma pergunta por vez e espere minha resposta. No fim, me dê uma nota de 0 a 10 e 3 dicas para melhorar. Meu perfil: [curso, o que sei fazer].</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar</button>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.11 · JOGO COM O GEMINI -->
+        <section class="slide" data-id="pgame" data-title="Ensine a criar um jogo com o Gemini" data-bubble="Do prompt ao jogo em 10 minutos">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag accent">1.11 · Prompt na prática</span>
+              <h2>Crie um <em class="serif">jogo</em> com o Gemini</h2>
+              <p>Com a sua conta de estudante do SENAI (Gemini Plus), o Gemini escreve o jogo inteiro em um arquivo só: HTML, CSS e JavaScript. Você não precisa saber programar para começar, só saber <b>pedir bem</b>.</p>
+            </header>
+            <div class="pg-grid">
+              <div class="glass card pg-steps" data-anim>
+                <div class="card-k">Passo a passo</div>
+                <ol class="vsteps">
+                  <li><b>Entre no Gemini</b><span>gemini.google.com com o e-mail do SENAI.</span></li>
+                  <li><b>Ligue o Canvas</b><span>Em "Ferramentas", ative <b>Canvas</b>. O jogo aparece rodando ao lado do chat.</span></li>
+                  <li><b>Cole o prompt do jogo</b><span>Use o modelo ao lado e troque a ideia pela sua.</span></li>
+                  <li><b>Jogue e teste</b><span>Anote o que está estranho: muito rápido, botão sumindo, placar errado.</span></li>
+                  <li><b>Peça ajustes</b><span>Um por vez: "deixe as peças 20% mais lentas", "adicione som ao pegar".</span></li>
+                  <li><b>Salve o arquivo</b><span>No Canvas, abra o <b>código</b>, copie tudo, cole no Bloco de Notas e salve como <b>index.html</b> (Tipo: Todos os arquivos).</span></li>
+                </ol>
+              </div>
+              <article class="glass card lab pg-prompt" data-anim>
+                <div class="lab-h"><span class="lab-n"><svg class="i sm"><use href="#i-sparkles"/></svg></span><div><b>Prompt do jogo</b><small>cole no Gemini com o Canvas ligado</small></div></div>
+                <p class="lab-p">Crie um jogo completo em um único arquivo HTML, com CSS e JavaScript no mesmo arquivo e sem bibliotecas externas.
+Nome: "Oficina Maluca".
+Como funciona: o jogador controla um robô na parte de baixo da tela com as setas ou A e D (no celular, tocando nos lados da tela). Engrenagens caem do alto e valem 1 ponto. Faíscas também caem: se encostar numa, perde 1 das 3 vidas.
+Regras: a cada 10 pontos as peças caem mais rápido. Mostre placar, vidas e nível no topo.
+Telas: tela de início com o nome do jogo e o botão "Jogar"; tela de fim com a pontuação e "Jogar de novo". Guarde o recorde no navegador.
+Visual: fundo escuro, robô laranja, engrenagens azuis e faíscas amarelas, tudo desenhado com canvas (sem imagens). Deve se ajustar a qualquer tamanho de tela.
+Código: comentado em português, para eu entender cada parte.</p>
+                <button class="pill ghost sm copy-btn"><svg class="i sm"><use href="#i-copy"/></svg>Copiar prompt</button>
+              </article>
+              <div class="glass card pg-demo" data-anim>
+                <div class="card-k">O resultado</div>
+                <video class="pg-video" src="assets/video/jogo.mp4" poster="assets/video/jogo.jpg" autoplay muted loop playsinline preload="metadata"></video>
+                <p class="pg-cap">Este jogo foi feito com IA a partir deste mesmo prompt e está publicado no GitHub Pages: <a href="jogo/" target="_blank" rel="noopener">cir0arruda.github.io/SENAI-IA-Apresentacao_/jogo/</a></p>
+              </div>
+            </div>
+            <div class="g3 mini">
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-bulb"/></svg>Ideias para a turma</b>Quiz de NR-10, jogo da memória com componentes eletrônicos, "pegue o EPI certo", corrida de empilhadeira, simulador de Lei de Ohm.</div>
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-wrench"/></svg>Deu erro?</b>Copie a mensagem de erro (F12 → Console) e cole no Gemini: "Apareceu este erro: […]. Corrija e me mande o arquivo inteiro de novo."</div>
+              <div class="glass card sm" data-anim><b><svg class="i"><use href="#i-eye"/></svg>Entenda o código</b>Peça: "Explique o que faz cada parte deste código, como se eu nunca tivesse programado." Assim o jogo vira aula.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.12 · GITHUB PAGES -->
+        <section class="slide" data-id="ppages" data-title="Mostre como publicar o jogo na internet com o GitHub Pages" data-bubble="Grátis, sem servidor e com link para compartilhar">
+          <div class="wrap">
+            <header class="s-head compact" data-anim>
+              <span class="tag accent">1.12 · Prompt na prática</span>
+              <h2>Publique na internet com o <em class="serif">GitHub Pages</em></h2>
+              <p>O GitHub Pages hospeda sites de graça direto do seu repositório. Esta apresentação, inclusive, está publicada assim. Em 5 minutos o seu jogo ganha um link para mandar para qualquer pessoa.</p>
+            </header>
+            <div class="gp-grid">
+              <div class="gp-steps">
+                <div class="glass card gp" data-anim><span class="gp-n">1</span><div><b class="gp-t">Crie a conta</b><p>Entre em <b>github.com</b> → <b>Sign up</b>. Use um nome de usuário curto: ele vai aparecer no link do site.</p></div></div>
+                <div class="glass card gp" data-anim><span class="gp-n">2</span><div><b class="gp-t">Crie um repositório</b><p>Botão <b>+</b> → <b>New repository</b>. Nome: <span class="kbd">oficina-maluca</span>. Marque <b>Public</b> e clique em <b>Create repository</b>.</p></div></div>
+                <div class="glass card gp" data-anim><span class="gp-n">3</span><div><b class="gp-t">Envie o jogo</b><p>Clique em <b>uploading an existing file</b> (ou <b>Add file → Upload files</b>), arraste o <span class="kbd">index.html</span> e clique em <b>Commit changes</b>.</p></div></div>
+                <div class="glass card gp" data-anim><span class="gp-n">4</span><div><b class="gp-t">Ligue o Pages</b><p><b>Settings</b> → <b>Pages</b>. Em "Source" deixe <b>Deploy from a branch</b>, escolha a branch <b>main</b>, a pasta <b>/ (root)</b> e clique em <b>Save</b>.</p></div></div>
+                <div class="glass card gp" data-anim><span class="gp-n">5</span><div><b class="gp-t">Espere 1 ou 2 minutos</b><p>Atualize a página do Settings → Pages: aparece "Your site is live at" com o link. Pronto, é só compartilhar.</p></div></div>
+                <div class="glass card gp" data-anim><span class="gp-n">6</span><div><b class="gp-t">Para atualizar</b><p>Melhorou o jogo no Gemini? Envie de novo um arquivo com o <b>mesmo nome</b> (index.html). Em 1 minuto o site muda.</p></div></div>
+              </div>
+              <div class="gp-side">
+                <div class="glass card gp-url" data-anim>
+                  <div class="card-k">Como fica o link</div>
+                  <div class="gp-bar"><span class="gp-dots"><i></i><i></i><i></i></span><span class="gp-addr">https://<b class="u">seu-usuario</b>.github.io/<b class="r">oficina-maluca</b>/</span></div>
+                  <div class="gp-legend"><span><i class="u"></i>seu nome de usuário</span><span><i class="r"></i>nome do repositório</span></div>
+                </div>
+                <div class="glass card gp-check" data-anim>
+                  <div class="card-k">Se não funcionar, confira</div>
+                  <ul class="lab-list">
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span>O arquivo se chama exatamente <b>index.html</b> (tudo minúsculo, sem ".txt" no fim)</span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span>O repositório está como <b>Public</b></span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span>O index.html está na raiz, fora de pastas</span></li>
+                    <li><svg class="i sm yes"><use href="#i-check"/></svg><span>Esperou alguns minutos e atualizou a página (Ctrl + F5)</span></li>
+                    <li><svg class="i sm yes"><use href="#i-lock"/></svg><span>Nada de senhas ou chaves de API no código: tudo que está no Pages é público</span></li>
+                  </ul>
+                </div>
+                <div class="glass card sm gp-edu" data-anim><b><svg class="i"><use href="#i-grad"/></svg>Bônus para estudantes</b>Com o e-mail da escola, o <strong>GitHub Education</strong> libera ferramentas pagas de graça, como o GitHub Copilot.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- 12 · AGENTES -->
         <section class="slide" data-id="agent" data-title="Explique a diferença entre um chatbot e um agente de IA" data-bubble="Eu não só respondo: eu faço">
           <div class="wrap">
@@ -1122,7 +1374,7 @@ codex</pre>
                   <li><b>Revise</b><code>npx hyperframes check</code></li>
                   <li><b>Exporte o MP4</b><code>npx hyperframes render</code></li>
                 </ol>
-                <button class="pill dark sm mt-sm" data-goto="19">Ver o fluxo completo, os 5 níveis e o 3D <svg class="i sm"><use href="#i-arrow-right"/></svg></button>
+                <button class="pill dark sm mt-sm" data-goto="25">Ver o fluxo completo, os 5 níveis e o 3D <svg class="i sm"><use href="#i-arrow-right"/></svg></button>
               </div>
             </div>
           </div>
@@ -1507,9 +1759,9 @@ desenhar(0);</pre>
             <button class="pill dark sm" data-goto="2"><svg class="i sm"><use href="#i-brain"/></svg>Fundamentos</button>
             <button class="pill dark sm" data-goto="6"><svg class="i sm"><use href="#i-languages"/></svg>Ferramentas</button>
             <button class="pill dark sm" data-goto="11"><svg class="i sm"><use href="#i-sparkles"/></svg>Prompts</button>
-            <button class="pill dark sm" data-goto="16"><svg class="i sm"><use href="#i-chart"/></svg>Automação</button>
-            <button class="pill dark sm" data-goto="18"><svg class="i sm"><use href="#i-film"/></svg>Vídeo</button>
-            <button class="pill dark sm" data-goto="24"><svg class="i sm"><use href="#i-help"/></svg>Quiz</button>
+            <button class="pill dark sm" data-goto="22"><svg class="i sm"><use href="#i-chart"/></svg>Automação</button>
+            <button class="pill dark sm" data-goto="24"><svg class="i sm"><use href="#i-film"/></svg>Vídeo</button>
+            <button class="pill dark sm" data-goto="30"><svg class="i sm"><use href="#i-help"/></svg>Quiz</button>
           </div>
           <button class="circle gem" id="ask-open" aria-label="Pergunte ao Gemini sobre este slide" title="Pergunte ao Gemini"><svg class="i"><use href="#i-gem"/></svg></button>
           <button class="circle ghost" id="btn-prev" aria-label="Slide anterior"><svg class="i"><use href="#i-arrow-left"/></svg></button>
