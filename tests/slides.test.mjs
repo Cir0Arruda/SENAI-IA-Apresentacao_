@@ -243,7 +243,7 @@ async function desktop(browser) {
   await tap(page, '.slide.active .lab .copy-btn'); await sleep(300);
   const lab1 = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
   check('Mão na massa: 4 desafios e o pedido é copiado', a.id === 'vlab' && labs === 4 && /vinheta|6 segundos/i.test(lab1), `${labs} desafios`);
-  const mixed = await page.evaluate(() => [...document.querySelectorAll('.slide')].slice(18, 23)
+  const mixed = await page.evaluate(() => [...document.querySelectorAll('.slide')].slice(24, 29)
     .filter(s => /planilha|\.xlsx|\.csv|relatório/i.test(s.textContent)).map(s => s.dataset.id));
   check('Seção de vídeo sem automação de dados misturada', mixed.length === 0, mixed.join(','));
 
